@@ -43,16 +43,27 @@ const Chat = () => {
     scrollToBottom();
   }, [messages]);
 
-  const handleSend = async (text: string, file: File | null) => {
+  const handleSend = async (text: string, files: File[]) => {
     if (!productId || !userId) return;
 
     const formData = new FormData();
     formData.append("product_id", productId);
     formData.append("receiver_id", userId);
-    if (text) formData.append("message", text);
-    if (file) formData.append("attachment", file);
+    if (text.trim()) formData.append("message", text);
+    
+    // Append each file to the attachments[] array
+    if (files && files.length > 0) {
+      files.forEach((file) => {
+        formData.append("attachments[]", file); 
+      });
+    }
 
-    await sendMessage(formData).unwrap();
+    try {
+      await sendMessage(formData).unwrap();
+      scrollToBottom();
+    } catch (err) {
+      console.error("Failed to send message:", err);
+    }
   };
 
   const activeChatDetails = conversations?.find(
@@ -109,7 +120,7 @@ const Chat = () => {
 
       {selectedMedia && (
         <MediaModal
-          urls={[`http://example-app.test/storage/${selectedMedia}`]} 
+          urls={[`http://127.0.0.1:8000/storage/${selectedMedia}`]} 
           onClose={() => setSelectedMedia(null)} 
         />
       )}
