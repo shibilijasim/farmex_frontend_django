@@ -4,13 +4,25 @@ type RegisterRequest = {
   first_name: string;
   last_name: string;
   username: string;
+  email: string;
   password: string;
   password_confirmation: string;
 };
 
 type LoginRequest = {
-  username: string;
+  username: string; // accepts username or email
   password: string;
+};
+
+type ForgotPasswordRequest = {
+  identifier: string; // username or email
+};
+
+type ResetPasswordRequest = {
+  identifier: string;
+  otp: string;
+  new_password: string;
+  new_password_confirmation: string;
 };
 
 export type AuthResponse = {
@@ -20,6 +32,7 @@ export type AuthResponse = {
     first_name: string;
     last_name: string;
     username: string;
+    email: string;
   };
   token: string;
   token_type: string;
@@ -55,13 +68,25 @@ export const authApi = createApi({
         body,
       }),
     }),
+    forgotPassword: builder.mutation<{ message: string }, ForgotPasswordRequest>({
+      query: (body) => ({
+        url: "forgot-password/",
+        method: "POST",
+        body,
+      }),
+    }),
+    resetPassword: builder.mutation<{ message: string }, ResetPasswordRequest>({
+      query: (body) => ({
+        url: "reset-password/",
+        method: "POST",
+        body,
+      }),
+    }),
     getMe: builder.query<AuthResponse["user"], void>({
       query: () => ({
         url: "me/",
         method: "GET",
       }),
-      transformResponse: (response: { id: number; first_name: string; last_name: string; username: string }) =>
-        response,
     }),
     changePassword: builder.mutation<any, { current_password: string; new_password: string; new_password_confirmation: string }>({
       query: (body) => ({
@@ -77,8 +102,15 @@ export const authApi = createApi({
         body,
       }),
     }),
-
   }),
 });
 
-export const { useRegisterMutation, useLoginMutation, useGetMeQuery, useChangePasswordMutation, useUpdateProfileMutation } = authApi;
+export const {
+  useRegisterMutation,
+  useLoginMutation,
+  useForgotPasswordMutation,
+  useResetPasswordMutation,
+  useGetMeQuery,
+  useChangePasswordMutation,
+  useUpdateProfileMutation,
+} = authApi;

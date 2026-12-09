@@ -1,6 +1,6 @@
 import { useState } from "react";
-import type {FormEvent} from "react";
-import { useNavigate } from "react-router-dom";
+import type { FormEvent } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import { useLoginMutation } from "@/store/auth/api/authApi";
 import { useAppDispatch } from "@/hooks";
 import { setCredentials } from "@/store/auth/slice/authSlice";
@@ -44,8 +44,26 @@ const Login = () => {
       bottomLinkText="Register"
       bottomLinkTo="/register"
     >
-      <AuthInput label="Username" name="username" value={formData.username} onChange={handleChange} placeholder="Enter username" />
-      <AuthInput label="Password" name="password" type="password" value={formData.password} onChange={handleChange} placeholder="Enter password" />
+      <AuthInput
+        label="Username or Email"
+        name="username"
+        value={formData.username}
+        onChange={handleChange}
+        placeholder="Enter username or email"
+      />
+      <AuthInput
+        label="Password"
+        name="password"
+        type="password"
+        value={formData.password}
+        onChange={handleChange}
+        placeholder="Enter password"
+      />
+      <div className="text-right">
+        <Link to="/forgot-password" className="text-sm font-medium text-emerald-400 hover:text-emerald-300">
+          Forgot password?
+        </Link>
+      </div>
     </AuthLayout>
   );
 };

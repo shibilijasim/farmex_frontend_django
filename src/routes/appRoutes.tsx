@@ -7,6 +7,7 @@ import ProtectedRoute from "./ProtectedRoute";
 // Auth
 const Login = lazy(() => import("@/features/auth/pages/Login"));
 const Register = lazy(() => import("@/features/auth/pages/Register"));
+const ForgotPassword = lazy(() => import("@/features/auth/pages/ForgotPassword"));
 
 // Main App
 const Home = lazy(() => import("@/features/home/pages/Home"));
@@ -28,6 +29,7 @@ export const router = createBrowserRouter([
     children: [
       { path: "/login", element: <Login /> },
       { path: "/register", element: <Register /> },
+      { path: "/forgot-password", element: <ForgotPassword />},
     ],
   },
 
